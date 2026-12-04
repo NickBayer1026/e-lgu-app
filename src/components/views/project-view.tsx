@@ -55,6 +55,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { NewIndicator } from "@/components/new-indicator";
 import { PersonalityBadge } from "@/components/personality-badge";
 import { Reveal } from "@/components/reveal";
 import { ProjectCommunicationPlan } from "@/components/project-communication-plan";
@@ -63,16 +64,18 @@ import { ProjectWbs } from "@/components/project-wbs";
 import { TeamOrgChart } from "@/components/team-org-chart";
 import { cn } from "@/lib/utils";
 import {
-  BUDGET_ITEMS,
+  BUDGET_CATEGORIES,
+  TOTAL_PROJECT_BUDGET,
+  formatPesoAmount,
+} from "@/lib/budget-data";
+import {
   CONTACT,
-  formatPeso,
   PROJECT_OBJECTIVES,
   PROJECT_OVERVIEW,
   PROJECT_PHASES,
   SCOPE_EXCLUDED,
   SCOPE_INCLUDED,
   TEAM_MEMBERS,
-  TOTAL_BUDGET,
   type ProjectPhase,
   type TeamMember,
 } from "@/lib/project-data";
@@ -93,7 +96,9 @@ const PHASE_ICONS: Record<string, LucideIcon> = {
 
 interface ProjectViewProps {
   onBackToPublic?: () => void;
-  onSwitchToView?: (view: "public" | "citizen" | "admin") => void;
+  onSwitchToView?: (
+    view: "public" | "citizen" | "admin" | "budget"
+  ) => void;
 }
 
 function TeamAvatar({ member }: { member: TeamMember }) {
@@ -670,9 +675,9 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
       <section id="budget" className="scroll-mt-16 border-t bg-muted/40 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow="6 · Estimated Budget"
-            title="Estimated Project Cost"
-            description="Estimated budget for the e-LGU project. Figures are estimates for the academic proposal and may change based on existing LGU infrastructure."
+            eyebrow="6 · Project Budget"
+            title="Project Resource &amp; Budget Plan"
+            description="The four budget categories from Laboratory Exercise 5 are summarized here. Open the full budget plan for line-item detail, price references, and the automatically calculated grand total."
           />
 
           <div className="grid gap-6 lg:grid-cols-3">
@@ -681,30 +686,42 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
-                      <TableHead>Item</TableHead>
-                      <TableHead className="w-40 text-right">Estimated Cost</TableHead>
+                      <TableHead>Budget Component</TableHead>
+                      <TableHead className="w-44 text-right">Estimated Amount</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {BUDGET_ITEMS.map((b) => (
-                      <TableRow key={b.id}>
-                        <TableCell>{b.item}</TableCell>
+                    {BUDGET_CATEGORIES.map((category) => (
+                      <TableRow key={category.id}>
+                        <TableCell className="whitespace-normal">
+                          {category.name}
+                        </TableCell>
                         <TableCell className="text-right tabular-nums">
-                          {formatPeso(b.cost)}
+                          {formatPesoAmount(category.amount)}
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                   <TableFooter>
                     <TableRow className="hover:bg-transparent">
-                      <TableCell className="font-semibold">Total Estimated Budget</TableCell>
+                      <TableCell className="font-semibold">Total Project Budget</TableCell>
                       <TableCell className="text-right text-base font-bold tabular-nums">
-                        {formatPeso(TOTAL_BUDGET)}
+                        {formatPesoAmount(TOTAL_PROJECT_BUDGET)}
                       </TableCell>
                     </TableRow>
                   </TableFooter>
                 </Table>
               </div>
+
+              {onSwitchToView && (
+                <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+                  <NewIndicator label="New: full budget plan" />
+                  <Button onClick={() => onSwitchToView("budget")}>
+                    View Full Budget Plan
+                    <ArrowRight className="ml-2 size-4 transition-transform duration-300 group-hover/button:translate-x-0.5" />
+                  </Button>
+                </div>
+              )}
             </Reveal>
 
             <div className="flex flex-col gap-6">
@@ -713,9 +730,10 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
                   <CardContent className="flex items-start gap-3 p-5">
                     <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      Budget covers computing equipment, hosting, tools, testing,
-                      training, and a contingency fund. Costs are re-evaluated as
-                      requirements become final.
+                      The total is computed automatically from the four category
+                      subtotals. These figures are classroom planning estimates;
+                      verify current supplier prices, subscription conditions, and
+                      renewal rates before purchasing.
                     </p>
                   </CardContent>
                 </Card>

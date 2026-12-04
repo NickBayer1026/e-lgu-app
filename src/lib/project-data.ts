@@ -1,3 +1,9 @@
+import {
+  BUDGET_CATEGORIES,
+  TOTAL_PROJECT_BUDGET,
+  formatPesoAmount,
+} from "@/lib/budget-data";
+
 export interface ProjectPhase {
   id: string;
   order: number;
@@ -20,7 +26,7 @@ export const PROJECT_OVERVIEW = {
     "A web-based system that lets citizens submit government service requests online and helps LGU employees manage, monitor, and process them in one centralized system.",
   goal: "To develop a user-friendly system that makes LGU services more organized, accessible, and efficient for citizens and government employees.",
   duration: "12 Weeks",
-  budget: "₱70,000",
+  budget: formatPesoAmount(TOTAL_PROJECT_BUDGET),
   teamSize: 5,
   location: "Dapitan City, Zamboanga del Norte",
 };
@@ -320,26 +326,7 @@ export const WBS_ROOT = "e-LGU System";
 /* ------------------------------------------------------------------ */
 /* BUDGET                                                             */
 /* ------------------------------------------------------------------ */
-export interface BudgetItem {
-  id: string;
-  item: string;
-  cost: number;
-}
-
-export const BUDGET_ITEMS: BudgetItem[] = [
-  { id: "b1", item: "Computer/Development Equipment", cost: 25000 },
-  { id: "b2", item: "Server/Hosting", cost: 15000 },
-  { id: "b3", item: "Internet/Networking", cost: 5000 },
-  { id: "b4", item: "Domain Name", cost: 1500 },
-  { id: "b5", item: "Software/Development Tools", cost: 5000 },
-  { id: "b6", item: "System Testing & Maintenance", cost: 8000 },
-  { id: "b7", item: "Training & Documentation", cost: 5000 },
-  { id: "b8", item: "Contingency", cost: 5500 },
-];
-
-export const TOTAL_BUDGET = BUDGET_ITEMS.reduce((sum, b) => sum + b.cost, 0);
-
-export const formatPeso = (n: number) => "₱" + n.toLocaleString("en-PH");
+export { BUDGET_CATEGORIES, TOTAL_PROJECT_BUDGET };
 
 /* ------------------------------------------------------------------ */
 /* TEAM                                                               */

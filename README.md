@@ -6,7 +6,8 @@ centralized system.
 
 This repository is also an **IS project portfolio** — it includes an interactive
 Project Schedule Plan with a Work Breakdown Structure, Activity Sequencing,
-Activity Duration Estimation, and a 12-week Gantt Chart.
+Activity Duration Estimation, and a 12-week Gantt Chart, plus a Project Resource
+and Budget Plan with automatic subtotal and grand-total calculations.
 
 ## Getting Started
 
@@ -30,7 +31,8 @@ This project is configured to deploy on Vercel. After pushing to GitHub:
 - `1 · Citizen Landing` — public service showcase and request tracking
 - `2 · Citizen Dashboard` — example citizen account and request statuses
 - `3 · Admin Dashboard` — LGU internal dashboard with analytics
-- `4 · Project Plan` — project portfolio: overview, WBS, sequencing, durations, Gantt chart, budget, team roles, organizational chart, and project communication plan
+- `4 · Project Plan` — project portfolio: overview, WBS, sequencing, durations, Gantt chart, budget summary, team roles, organizational chart, and project communication plan
+- `5 · Project Budget` — Laboratory Exercise 5: project team roster, human resources, consumables, equipment, and utilities with line-item totals, price references, and an automatically calculated grand total
 
 ## Tech Stack
 

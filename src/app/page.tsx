@@ -4,21 +4,30 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { AppStateProvider } from "@/lib/app-state";
+import { NewIndicator } from "@/components/new-indicator";
 import { AdminView } from "@/components/views/admin-view";
+import { BudgetView } from "@/components/views/budget-view";
 import { CitizenView } from "@/components/views/citizen-view";
 import { LandingView } from "@/components/views/landing-view";
 import { ProjectView } from "@/components/views/project-view";
 
-type DemoView = "public" | "citizen" | "admin" | "project";
+type DemoView = "public" | "citizen" | "admin" | "project" | "budget";
 
 const VIEW_LABELS: Record<DemoView, string> = {
   public: "1 · Citizen Landing",
   citizen: "2 · Citizen Dashboard",
   admin: "3 · Admin Dashboard",
   project: "4 · Project Plan",
+  budget: "5 · Project Budget",
 };
 
-const VIEW_KEYS: DemoView[] = ["public", "citizen", "admin", "project"];
+const VIEW_KEYS: DemoView[] = [
+  "public",
+  "citizen",
+  "admin",
+  "project",
+  "budget",
+];
 
 export default function Home() {
   const [view, setView] = useState<DemoView>("public");
@@ -67,7 +76,21 @@ export default function Home() {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              {VIEW_LABELS[key]}
+              <span className="flex items-center gap-1.5">
+                {VIEW_LABELS[key]}
+                {key === "budget" && (
+                  <NewIndicator
+                    key={view}
+                    label="New: Project Budget view"
+                    className={cn(
+                      "px-1.5 py-0 text-[8px] tracking-[0.12em]",
+                      view === key
+                        ? "border-primary-foreground/40 bg-primary-foreground/15 text-primary-foreground"
+                        : "text-primary",
+                    )}
+                  />
+                )}
+              </span>
             </button>
           ))}
         </div>
@@ -87,6 +110,12 @@ export default function Home() {
           <ProjectView
             onBackToPublic={() => setView("public")}
             onSwitchToView={setView}
+          />
+        )}
+        {view === "budget" && (
+          <BudgetView
+            onBackToProject={() => setView("project")}
+            onViewDemo={() => setView("public")}
           />
         )}
       </div>
