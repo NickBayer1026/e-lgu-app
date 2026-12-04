@@ -39,6 +39,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
+  BUDGET_ADJUSTMENT,
+  BUDGET_ADJUSTMENT_NOTE,
   BUDGET_ASSUMPTIONS,
   BUDGET_CATEGORIES,
   BUDGET_METHOD_NOTE,
@@ -48,6 +50,7 @@ import {
   CONSUMABLES_BUDGET,
   EQUIPMENT_BUDGET,
   HUMAN_RESOURCES_BUDGET,
+  ITEMIZED_BUDGET_SUBTOTAL,
   TOTAL_PROJECT_BUDGET,
   UTILITIES_BUDGET,
   categoryShare,
@@ -263,8 +266,8 @@ export function BudgetView({
               },
               {
                 icon: ShieldCheck,
-                label: "Calculation",
-                value: "Automatic",
+                label: "Contingency Adjustment",
+                value: formatPesoAmount(BUDGET_ADJUSTMENT),
               },
             ].map((stat) => (
               <div
@@ -328,8 +331,8 @@ export function BudgetView({
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Budget at a Glance"
-            title="Four Categories, One Computed Total"
-            description="The plan groups project costs into human resources, consumables, equipment, and utilities. Every amount below rolls up into the grand total automatically."
+            title="Four Itemized Categories, One Target Total"
+            description="The plan groups project costs into four itemized categories, then applies a separate additional/contingency adjustment. Every amount below rolls up into the target grand total automatically."
             badge={<NewIndicator label="New: budget overview" />}
           />
 
@@ -381,6 +384,30 @@ export function BudgetView({
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                       {BUDGET_METHOD_NOTE}
                     </p>
+                    <dl className="mt-3 space-y-1.5 border-t pt-3 text-sm">
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="text-muted-foreground">
+                          Itemized categories subtotal
+                        </dt>
+                        <dd className="font-medium tabular-nums">
+                          {formatPesoAmount(ITEMIZED_BUDGET_SUBTOTAL)}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="text-muted-foreground">
+                          Additional / contingency adjustment
+                        </dt>
+                        <dd className="font-medium tabular-nums">
+                          + {formatPesoAmount(BUDGET_ADJUSTMENT)}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3 border-t pt-1.5">
+                        <dt className="font-semibold">Target grand total</dt>
+                        <dd className="font-bold tabular-nums text-primary">
+                          {formatPesoAmount(TOTAL_PROJECT_BUDGET)}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
                 </CardContent>
               </Card>
@@ -550,8 +577,8 @@ export function BudgetView({
             </div>
 
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Estimated project allowances are assigned per role for classroom
-              budgeting purposes.
+              Estimated project allowances are assigned equally to the five team
+              members for classroom budgeting purposes.
             </p>
           </Reveal>
         </div>
@@ -780,7 +807,7 @@ export function BudgetView({
           <SectionHeading
             eyebrow="5 · Total Budget Summary"
             title="Estimated Grand Total"
-            description="The summary below combines the four budget categories. The grand total updates automatically whenever a category amount changes."
+            description="The summary combines the four itemized categories, adds the separate additional/contingency adjustment, and rolls everything up into the target grand total automatically."
             badge={<NewIndicator label="New: total budget summary" />}
           />
 
@@ -813,11 +840,36 @@ export function BudgetView({
                         </TableCell>
                       </TableRow>
                     ))}
+                    <TableRow className="border-t bg-muted/30">
+                      <TableCell className="whitespace-normal font-semibold">
+                        Subtotal – Itemized Categories
+                      </TableCell>
+                      <TableCell className="text-right font-semibold tabular-nums">
+                        {formatPesoAmount(ITEMIZED_BUDGET_SUBTOTAL)}
+                      </TableCell>
+                      <TableCell className="text-right font-semibold tabular-nums text-muted-foreground">
+                        {categoryShare(ITEMIZED_BUDGET_SUBTOTAL).toFixed(1)}%
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="whitespace-normal">
+                        Additional / Contingency Budget Adjustment
+                        <span className="ml-1 text-muted-foreground">
+                          (unallocated)
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatPesoAmount(BUDGET_ADJUSTMENT)}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums text-muted-foreground">
+                        {categoryShare(BUDGET_ADJUSTMENT).toFixed(1)}%
+                      </TableCell>
+                    </TableRow>
                   </TableBody>
                   <TableFooter>
                     <TableRow className="hover:bg-transparent">
                       <TableCell className="font-semibold">
-                        Total Project Budget
+                        Target Grand Total
                       </TableCell>
                       <TableCell className="text-right text-base font-bold tabular-nums">
                         {formatPesoAmount(TOTAL_PROJECT_BUDGET)}
@@ -846,6 +898,13 @@ export function BudgetView({
                         )}`}
                       />
                     ))}
+                    <div
+                      className="h-full bg-foreground/25"
+                      style={{ width: `${categoryShare(BUDGET_ADJUSTMENT)}%` }}
+                      title={`Additional / contingency adjustment: ${formatPesoAmount(
+                        BUDGET_ADJUSTMENT,
+                      )}`}
+                    />
                   </div>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                     {BUDGET_CATEGORIES.map((category, index) => (
@@ -864,6 +923,10 @@ export function BudgetView({
                         {category.shortName}
                       </div>
                     ))}
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <span className="size-2.5 rounded-full bg-foreground/25" />
+                      Adjustment
+                    </div>
                   </div>
                 </div>
               </div>
@@ -888,6 +951,24 @@ export function BudgetView({
                   <p className="text-3xl font-bold tracking-tight tabular-nums text-primary sm:text-4xl">
                     {formatPesoAmount(TOTAL_PROJECT_BUDGET)}
                   </p>
+                  <div className="rounded-lg border bg-background/60 p-3 text-sm">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-muted-foreground">
+                        Itemized categories
+                      </span>
+                      <span className="font-medium tabular-nums">
+                        {formatPesoAmount(ITEMIZED_BUDGET_SUBTOTAL)}
+                      </span>
+                    </div>
+                    <div className="mt-1 flex items-center justify-between gap-3">
+                      <span className="text-muted-foreground">
+                        Additional / contingency
+                      </span>
+                      <span className="font-medium tabular-nums">
+                        + {formatPesoAmount(BUDGET_ADJUSTMENT)}
+                      </span>
+                    </div>
+                  </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {BUDGET_METHOD_NOTE}
                   </p>
@@ -920,6 +1001,20 @@ export function BudgetView({
               </Card>
             </Reveal>
           </div>
+
+          <Reveal>
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-5">
+              <Info className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <div>
+                <p className="text-sm font-semibold">
+                  Note on the additional adjustment
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {BUDGET_ADJUSTMENT_NOTE}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

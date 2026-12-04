@@ -31,35 +31,35 @@ export const HUMAN_RESOURCES_BUDGET: HumanResourceBudgetItem[] = [
     member: "Nicholas Orlino P. Bayron",
     role: "Project Manager & Programmer",
     costBasis: "Project allowance",
-    amount: 10000,
+    amount: 3000,
   },
   {
     id: "hr2",
     member: "Bon Barry Brioso",
     role: "System Analyst",
     costBasis: "Project allowance",
-    amount: 5000,
+    amount: 3000,
   },
   {
     id: "hr3",
     member: "Cipreano Mellomida",
     role: "UI/UX Designer",
     costBasis: "Project allowance",
-    amount: 6000,
+    amount: 3000,
   },
   {
     id: "hr4",
     member: "Regie Inding",
     role: "Web Developer / Programmer",
     costBasis: "Project allowance",
-    amount: 8000,
+    amount: 3000,
   },
   {
     id: "hr5",
     member: "Christian Mark Baje",
     role: "Database / Technical Role",
     costBasis: "Project allowance",
-    amount: 4500,
+    amount: 3000,
   },
 ];
 
@@ -270,8 +270,16 @@ export const BUDGET_CATEGORIES: BudgetCategory[] = [
   },
 ];
 
-export const TOTAL_PROJECT_BUDGET = roundCurrency(
+export const ITEMIZED_BUDGET_SUBTOTAL = roundCurrency(
   BUDGET_CATEGORIES.reduce((sum, category) => sum + category.amount, 0),
+);
+
+/* Additional / contingency amount required to reach the corrected target
+   total. The submission-ready document does not assign it to a category. */
+export const BUDGET_ADJUSTMENT = 18500;
+
+export const TOTAL_PROJECT_BUDGET = roundCurrency(
+  ITEMIZED_BUDGET_SUBTOTAL + BUDGET_ADJUSTMENT,
 );
 
 export const categoryShare = (amount: number) =>
@@ -285,13 +293,25 @@ export const BUDGET_SOURCE_NOTE =
   "Amounts are prepared for classroom planning only. Verify current supplier prices, subscription conditions, and renewal rates before purchasing.";
 
 export const BUDGET_METHOD_NOTE =
-  "Every line total is generated from quantity multiplied by unit price or rate. The grand total is calculated automatically from the four category subtotals.";
+  "Every line total is generated from quantity multiplied by unit price or rate. The four itemized category subtotals are added, then the additional/contingency budget adjustment is applied to reach the target grand total.";
+
+export const BUDGET_ADJUSTMENT_NOTE =
+  `The four itemized categories total ${formatPesoAmount(
+    ITEMIZED_BUDGET_SUBTOTAL,
+  )}. The target total of ${formatPesoAmount(
+    TOTAL_PROJECT_BUDGET,
+  )} requires an additional ${formatPesoAmount(
+    BUDGET_ADJUSTMENT,
+  )}. Since no detailed breakdown was supplied, it is shown separately as an additional/contingency budget adjustment and is not assigned to an existing item. Please confirm its classification with the instructor.`;
 
 export const BUDGET_ASSUMPTIONS = [
   "All amounts are in Philippine Pesos (PHP).",
-  "Project allowances are planning estimates assigned per role for classroom budgeting purposes.",
+  "Project allowances are assigned equally to the five team members.",
   "Consumable and equipment totals use quantity × unit price.",
   "Utility totals use the number of months or years × the listed rate.",
+  `A separate ${formatPesoAmount(
+    BUDGET_ADJUSTMENT,
+  )} additional/contingency adjustment reconciles the itemized subtotal with the target grand total.`,
   "Prices are estimates and may change without prior notice.",
 ];
 

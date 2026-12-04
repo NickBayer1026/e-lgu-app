@@ -32,7 +32,7 @@ This project is configured to deploy on Vercel. After pushing to GitHub:
 - `2 · Citizen Dashboard` — example citizen account and request statuses
 - `3 · Admin Dashboard` — LGU internal dashboard with analytics
 - `4 · Project Plan` — project portfolio: overview, WBS, sequencing, durations, Gantt chart, budget summary, team roles, organizational chart, and project communication plan
-- `5 · Project Budget` — Laboratory Exercise 5: project team roster, human resources, consumables, equipment, and utilities with line-item totals, price references, and an automatically calculated grand total
+- `5 · Project Budget` — Laboratory Exercise 5: project team roster, four itemized budget categories, an additional/contingency adjustment, price references, and an automatically calculated target grand total
 
 ## Tech Stack
 

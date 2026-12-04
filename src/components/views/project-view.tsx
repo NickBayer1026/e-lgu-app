@@ -64,7 +64,9 @@ import { ProjectWbs } from "@/components/project-wbs";
 import { TeamOrgChart } from "@/components/team-org-chart";
 import { cn } from "@/lib/utils";
 import {
+  BUDGET_ADJUSTMENT,
   BUDGET_CATEGORIES,
+  ITEMIZED_BUDGET_SUBTOTAL,
   TOTAL_PROJECT_BUDGET,
   formatPesoAmount,
 } from "@/lib/budget-data";
@@ -677,7 +679,7 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
           <SectionHeading
             eyebrow="6 · Project Budget"
             title="Project Resource &amp; Budget Plan"
-            description="The four budget categories from Laboratory Exercise 5 are summarized here. Open the full budget plan for line-item detail, price references, and the automatically calculated grand total."
+            description="The four itemized budget categories from Laboratory Exercise 5 are summarized here, followed by the separate additional/contingency adjustment. Open the full budget plan for line-item detail, price references, and the automatically calculated grand total."
           />
 
           <div className="grid gap-6 lg:grid-cols-3">
@@ -701,10 +703,28 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
                         </TableCell>
                       </TableRow>
                     ))}
+                    <TableRow className="border-t bg-muted/30">
+                      <TableCell className="font-semibold">
+                        Subtotal – Itemized Categories
+                      </TableCell>
+                      <TableCell className="text-right font-semibold tabular-nums">
+                        {formatPesoAmount(ITEMIZED_BUDGET_SUBTOTAL)}
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="whitespace-normal">
+                        Additional / Contingency Budget Adjustment
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatPesoAmount(BUDGET_ADJUSTMENT)}
+                      </TableCell>
+                    </TableRow>
                   </TableBody>
                   <TableFooter>
                     <TableRow className="hover:bg-transparent">
-                      <TableCell className="font-semibold">Total Project Budget</TableCell>
+                      <TableCell className="font-semibold">
+                        Target Grand Total
+                      </TableCell>
                       <TableCell className="text-right text-base font-bold tabular-nums">
                         {formatPesoAmount(TOTAL_PROJECT_BUDGET)}
                       </TableCell>
@@ -730,10 +750,11 @@ export function ProjectView({ onBackToPublic, onSwitchToView }: ProjectViewProps
                   <CardContent className="flex items-start gap-3 p-5">
                     <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      The total is computed automatically from the four category
-                      subtotals. These figures are classroom planning estimates;
-                      verify current supplier prices, subscription conditions, and
-                      renewal rates before purchasing.
+                      The itemized subtotal plus the additional/contingency
+                      adjustment produces the target total automatically. These
+                      figures are classroom planning estimates; verify current
+                      supplier prices, subscription conditions, and renewal rates
+                      before purchasing.
                     </p>
                   </CardContent>
                 </Card>
